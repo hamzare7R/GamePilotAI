@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -39,6 +40,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { dashboardNav } from "@/config/navigation";
+import { clearAccountCache } from "@/lib/api/query-cache";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
@@ -54,6 +56,7 @@ export function AppTopbar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -66,14 +69,16 @@ export function AppTopbar({
   async function handleSignOut() {
     if (signingOut) return;
     setSigningOut(true);
+    clearAccountCache(queryClient);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {
-      // Clearing the client state below is still the right fallback.
+      // The local session still needs to be discarded when the request fails.
+    } finally {
+      router.push("/");
+      router.refresh();
+      setSigningOut(false);
     }
-    router.push("/");
-    router.refresh();
-    setSigningOut(false);
   }
 
   const currentItem = dashboardNav

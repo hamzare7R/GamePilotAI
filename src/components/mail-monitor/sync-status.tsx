@@ -103,7 +103,7 @@ export function SyncStatus({
             className={
               feedbackError
                 ? "rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-                : "rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-300"
+                : "rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300"
             }
           >
             {feedback}
@@ -148,7 +148,7 @@ export function SyncStatus({
         </div>
 
         {failedEvents.length > 0 ? (
-          <p className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
+          <p className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-200">
             {failedEvents.length} recent event{failedEvents.length === 1 ? "" : "s"} failed. Reconnect Gmail if the
             grant was revoked.
           </p>

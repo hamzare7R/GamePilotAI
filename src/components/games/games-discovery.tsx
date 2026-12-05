@@ -168,7 +168,7 @@ export function GamesDiscovery({ sections, authState }: GamesDiscoveryProps) {
       {authState === "unavailable" ? (
         <div
           role="status"
-          className="flex flex-col gap-3 rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3 text-sm text-amber-100/90 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between dark:border-amber-400/25 dark:bg-amber-400/5 dark:text-amber-100/90"
         >
           <span className="flex items-start gap-2">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -231,7 +231,7 @@ export function GamesDiscovery({ sections, authState }: GamesDiscoveryProps) {
       {sections.availability !== "live" ? (
         <div
           role="status"
-          className="flex flex-col gap-3 rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3 text-sm text-amber-100/90 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between dark:border-amber-400/25 dark:bg-amber-400/5 dark:text-amber-100/90"
         >
           <span className="flex items-start gap-2">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

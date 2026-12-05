@@ -35,7 +35,7 @@ export function FeaturedGameHero({
   return (
     <section
       aria-labelledby="featured-game-title"
-      className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-card shadow-[0_0_90px_-45px_rgb(168_85_247/0.75)]"
+      className="relative isolate overflow-hidden rounded-2xl border border-border bg-card shadow-[0_0_90px_-45px_rgb(168_85_247/0.75)] dark:border-white/10"
     >
       <GameImage
         src={game.heroUrl ?? game.coverUrl}
@@ -56,7 +56,10 @@ export function FeaturedGameHero({
             <Sparkles className="size-3" aria-hidden="true" />
             Featured
           </span>
-          <Badge variant="outline" className="border-white/15 bg-black/40 text-foreground/80 backdrop-blur-md">
+          <Badge
+            variant="outline"
+            className="border-border bg-background/70 text-foreground/80 backdrop-blur-md dark:border-white/15 dark:bg-black/40"
+          >
             {formatReleaseDate(game.releaseDate)}
           </Badge>
         </div>
@@ -79,10 +82,15 @@ export function FeaturedGameHero({
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
           {game.rating ? (
-            <span className="inline-flex items-center gap-1.5 text-amber-200">
-              <Star className="size-4 fill-amber-300 text-amber-300" aria-hidden="true" />
-              <span className="font-semibold text-amber-100">{game.rating.toFixed(1)}</span>
-              <span className="text-amber-200/60">/ 10</span>
+            <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-200">
+              <Star
+                className="size-4 fill-amber-400 text-amber-500 dark:fill-amber-300 dark:text-amber-300"
+                aria-hidden="true"
+              />
+              <span className="font-semibold text-amber-800 dark:text-amber-100">
+                {game.rating.toFixed(1)}
+              </span>
+              <span className="text-amber-700/70 dark:text-amber-200/60">/ 10</span>
             </span>
           ) : null}
           <PlatformStack platforms={game.platforms} size="md" />
@@ -96,15 +104,15 @@ export function FeaturedGameHero({
             unavailable={libraryUnavailable}
             statusPending={libraryStatusPending}
             busy={libraryBusy}
-            className="border-white/15 bg-white/5 backdrop-blur-md"
-            inLibraryClassName="border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/15"
+            className="border-border bg-background/60 backdrop-blur-md dark:border-white/15 dark:bg-white/5"
+            inLibraryClassName="border-primary/40 bg-primary/12 backdrop-blur-md hover:bg-primary/20 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/15"
             onToggle={() => onToggleLibrary?.(game)}
           />
           <Button
             size="lg"
             variant="secondary"
             onClick={() => onOpen(game)}
-            className="border-white/15 bg-white/5 backdrop-blur-md hover:bg-white/10"
+            className="border-border bg-background/60 backdrop-blur-md hover:bg-muted dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
           >
             <Info aria-hidden="true" />
             View details
@@ -112,7 +120,7 @@ export function FeaturedGameHero({
         </div>
 
         {hasDetails ? (
-          <dl className="hidden flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-4 text-xs sm:flex">
+          <dl className="hidden flex-wrap gap-x-8 gap-y-2 border-t border-border pt-4 text-xs sm:flex dark:border-white/10">
             {game.developer ? (
               <div>
                 <dt className="text-muted-foreground/70">Developer</dt>

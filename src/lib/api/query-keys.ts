@@ -25,6 +25,10 @@ export const queryKeys = {
     stats: () => [...queryKeys.player.all, "stats"] as const,
     preferences: () => [...queryKeys.player.all, "preferences"] as const,
   },
+  settings: {
+    all: ["settings"] as const,
+    byUser: (userId: string) => [...queryKeys.settings.all, userId] as const,
+  },
   coach: {
     all: ["coach"] as const,
     sessions: () => [...queryKeys.coach.all, "sessions"] as const,

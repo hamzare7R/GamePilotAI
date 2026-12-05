@@ -53,7 +53,9 @@ export function SiteHeader() {
                 <Menu />
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-sm">
+            {/* The dialog portals to <body>, outside the marketing dark shell,
+                so it needs the dark scope itself to ignore app themes. */}
+            <DialogContent className="dark max-w-sm bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Menu</DialogTitle>
                 <DialogDescription>Navigate GamePilot AI.</DialogDescription>

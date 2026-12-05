@@ -43,7 +43,7 @@ export function MailStatistics({
       value: String(summary.securityNotifications),
       hint: "Alerts, logins, passwords",
       icon: ShieldCheck,
-      tone: "text-emerald-300",
+      tone: "text-emerald-700 dark:text-emerald-300",
     },
     {
       label: "Last activity",

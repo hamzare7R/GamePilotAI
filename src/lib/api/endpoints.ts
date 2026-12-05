@@ -15,6 +15,12 @@ export const endpoints = {
     stats: "/player/stats",
     preferences: "/player/preferences",
   },
+  settings: {
+    root: "/settings",
+    profile: "/settings/profile",
+    preferences: "/settings/preferences",
+    notifications: "/settings/notifications",
+  },
   coach: {
     sessions: "/coach/sessions",
     session: (sessionId: string) => `/coach/sessions/${encodeURIComponent(sessionId)}`,

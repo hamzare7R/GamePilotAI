@@ -1,10 +1,9 @@
-import type { AuthState } from "@/types/auth";
-
 import { findUserBySessionToken, type SessionUser } from "./user";
 
 export type SessionState =
   | { state: "authenticated"; user: SessionUser }
-  | { state: Exclude<AuthState, "authenticated"> };
+  | { state: "unauthenticated" }
+  | { state: "unavailable" };
 
 /**
  * Strict session read for pages that must not confuse a database outage with a

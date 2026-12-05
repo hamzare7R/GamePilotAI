@@ -22,13 +22,16 @@ function DialogClose({ ...props }: React.ComponentProps<typeof DialogPrimitive.C
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
-function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+function DialogOverlay({
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
         "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm",
-        "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
         className,
       )}
       {...props}
@@ -61,7 +64,7 @@ function DialogContent({
         {showCloseButton ? (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-3 right-3 rounded-full border border-white/15 bg-black/50 p-1.5 text-white/80 opacity-90 backdrop-blur-md transition-all hover:bg-black/70 hover:text-white focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
+            className="absolute top-3 right-3 rounded-full border border-border bg-background/80 p-1.5 text-muted-foreground opacity-90 backdrop-blur-md transition-all hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
           >
             <X className="size-4" />
             <span className="sr-only">Close</span>
